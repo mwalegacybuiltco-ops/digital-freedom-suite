@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Freedom Suite — Content Studio (Step‑by‑Step)</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :root{
+      --purple:#8b5cf6;
+      --gold:#f5d142;
+      --black:#000000;
+      --bg:#0f0f12;
+      --panel:#14141a;
+      --line:#2b2b3a;
+      --text:#f7f7fb;
+      --hint:#a3a3c2;
+      --ok:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    header { position: sticky; top: 0; background: var(--panel); padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; z-index: 5;}
+    header h1 { font-size: 18px; margin: 0; letter-spacing: 0.4px; }
+    header small { opacity: .85; }
+    .badge { padding: 2px 10px; border: 1px solid var(--gold); border-radius: 999px; font-size: 11px; color: var(--gold); background: rgba(245,209,66,.08);}
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 10px; padding: 12px 12px 0; }
+    nav button { background: #1a1a22; color: var(--text); border: 1px solid var(--line); padding: 10px 12px; border-radius: 10px; cursor: pointer; text-align: left; }
+    nav button.active { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(139,92,246,.18) inset; }
+    main { padding: 12px; max-width: 1100px; margin: 0 auto; }
+    section { display: none; }
+    section.active { display: block; }
+    h2 { font-size: 18px; margin: 12px 0 8px; }
+    h3 { font-size: 15px; margin: 14px 0 8px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 10px; background: #101016; border: 1px solid #2a2a38; color: #e8e8f8; }
+    textarea { min-height: 110px; }
+    .btn { background: var(--purple); border: none; color: #fff; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+    .btn.secondary { background: #303046; }
+    .btn.ghost { background: transparent; border:1px solid #3a3a52; }
+    .muted { color: var(--hint); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td, th { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+    .pill { display:inline-block; padding: 2px 8px; border: 1px solid #3b3b66; border-radius: 999px; font-size: 12px; margin-right: 6px; }
+    .flex { display:flex; gap:8px; align-items:center; flex-wrap: wrap; }
+    .right { text-align: right; }
+    footer { padding: 30px 12px; opacity: .9; font-size: 12px; text-align: center; border-top:1px solid var(--line);}
+    .copy { cursor:pointer; padding:6px 8px; border:1px solid #393952; border-radius:8px; }
+    .grid2 { display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:start; }
+    .checklist-item { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px dashed var(--line); }
+    .checklist-item input[type=checkbox] { width:18px; height:18px; }
+    .accordion summary {cursor:pointer; font-weight:600; padding:8px 0;}
+    .guide { background:#101016; border:1px solid #25253a; border-radius:10px; padding:12px; }
+    .guide ol{margin:0 0 0 18px}
+    .guide li{margin:6px 0}
+    .tip{border-left:3px solid var(--purple); padding-left:10px; margin:8px 0; font-size:13px; color: var(--hint);}
+    code{background:#0a0a10; border:1px solid #1d1d2b; padding:1px 6px; border-radius:6px;}
+  </style>
+  <!-- 
+  Digital Freedom Suite — Content Studio (Step‑by‑Step) by MWA LegacyBuiltCO
+  License: For personal use or resale by authorized purchasers of MWA LegacyBuiltCO only.
+  Redistribution or resale of this code without permission is prohibited.
+  © 2025 MWA LegacyBuiltCO. All rights reserved.
+  -->
+</head>
+<body>
+  <header>
+    <div class="badge">MWA LegacyBuiltCO</div>
+    <h1>Digital Freedom Suite — Content Studio (Step‑by‑Step)</h1>
+    <small>Offline • Local data • Built‑in instructions</small>
+  </header>
+
+  <nav id="tabs"></nav>
+
+  <main>
+    <!-- Start Here -->
+    <section id="guide" class="active">
+      <div class="card">
+        <h2>Start Here: Open, Save, Backup</h2>
+        <div class="guide">
+          <ol>
+            <li><strong>Open:</strong> Unzip → double‑click <code>index.html</code> (Safari or Chrome).</li>
+            <li><strong>Offline:</strong> Works without Wi‑Fi after first load.</li>
+            <li><strong>Auto‑save:</strong> Data is stored locally in your browser.</li>
+            <li><strong>Backups:</strong> Calendar → <em>Export JSON</em> to save; <em>Import JSON</em> to restore.</li>
+          </ol>
+          <p class="tip">To share or sell: zip this folder and upload to Payhip/Gumroad/Stan, or drag it into Netlify (“Deploy manually”) to get a live link.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Workflow at a Glance</h3>
+        <ul class="muted">
+          <li>Use <strong>Content Studio</strong> to generate multiple hooks+captions fast.</li>
+          <li><strong>Save to Calendar</strong> or copy into your posts.</li>
+          <li>Track with <strong>UTM Builder</strong>. Organize hashtags and <strong>Checklists</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Content Studio -->
+    <section id="studio">
+      <div class="card">
+        <h2>Content Studio (Auto‑Create)</h2>
+        <div class="guide">
+          <ol>
+            <li>Fill <strong>Niche</strong>, <strong>Audience</strong>, <strong>Offer</strong>, <strong>Pain</strong>, <strong>Outcome</strong>.</li>
+            <li>Pick <strong>Tone</strong>, <strong>Platform</strong>, <strong>Format</strong>, and number of <strong>Variants</strong>.</li>
+            <li>Click <strong>Generate</strong>. Review results below.</li>
+            <li>Use <strong>Copy</strong>, <strong>Save to Calendar</strong>, or <strong>Export CSV</strong>.</li>
+          </ol>
+          <p class="tip">All generation is offline (rule‑based). Edit anything in your own voice.</p>
+        </div>
+        <div class="row">
+          <input id="st-niche" placeholder="Niche (e.g., digital marketing, fitness coaches)">
+          <input id="st-audience" placeholder="Audience (e.g., Gen‑X moms, new creators)">
+          <input id="st-offer" placeholder="Offer (e.g., LWA Elite, coaching, course)">
+          <input id="st-pain" placeholder="Pain (e.g., posting with no results)">
+          <input id="st-outcome" placeholder="Outcome (e.g., consistent sales from socials)">
+        </div>
+        <div class="row">
+          <select id="st-tone">
+            <option value="friendly">Friendly Coach</option>
+            <option value="direct">Direct & No‑Fluff</option>
+            <option value="inspirational">Inspirational</option>
+            <option value="authority">Authority / Proof‑led</option>
+          </select>
+          <select id="st-platform">
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="facebook">Facebook</option>
+            <option value="youtube">YouTube</option>
+            <option value="linkedin">LinkedIn</option>
+          </select>
+          <select id="st-format">
+            <option value="reel">Short video (Reel/TikTok)</option>
+            <option value="carousel">Carousel</option>
+            <option value="single">Single image/text</option>
+            <option value="story">Story</option>
+            <option value="long">Long‑form caption</option>
+          </select>
+          <input id="st-variants" type="number" min="1" max="20" value="5">
+        </div>
+        <div class="flex">
+          <button class="btn" id="st-generate">Generate</button>
+          <button class="btn secondary" id="st-export">Export CSV</button>
+          <button class="btn ghost" id="st-clear">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Generated Content</h3>
+        <table id="st-table">
+          <thead><tr><th>#</th><th>Hook</th><th>Caption</th><th>Hashtags</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="calendar">
+      <div class="card">
+        <h2>Content Calendar</h2>
+        <div class="guide">
+          <ol>
+            <li>Pick <strong>Date</strong> → fill <strong>Platform</strong>, <strong>Topic</strong>, <strong>Stage</strong>.</li>
+            <li>Paste or write your <strong>Caption</strong>.</li>
+            <li>Click <strong>Add to Calendar</strong>; view below.</li>
+            <li><strong>Export JSON</strong> to backup, <strong>Import JSON</strong> to restore.</li>
+          </ol>
+        </div>
+        <div class="row">
+          <input id="cal-date" type="date">
+          <input id="cal-platform" placeholder="Platform (FB, IG, TT, YT...)">
+          <input id="cal-topic" placeholder="Topic / Hook">
+          <select id="cal-stage">
+            <option value="Awareness">Awareness</option>
+            <option value="Consideration">Consideration</option>
+            <option value="Decision">Decision</option>
+          </select>
+        </div>
+        <div class="row">
+          <textarea id="cal-caption" placeholder="Caption / bullets"></textarea>
+        </div>
+        <div class="flex">
+          <button class="btn" id="cal-add">Add to Calendar</button>
+          <button class="btn secondary" id="cal-export">Export JSON</button>
+          <input type="file" id="cal-import-file" accept="application/json" style="display:none">
+          <button class="btn secondary" id="cal-import">Import JSON</button>
+          <button class="btn ghost" id="cal-clear">Clear All</button>
+          <span class="muted">Auto‑saves to your browser.</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Upcoming Posts</h3>
+        <table id="cal-table">
+          <thead><tr><th>Date</th><th>Platform</th><th>Stage</th><th>Topic</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hooks -->
+    <section id="hooks">
+      <div class="card">
+        <h2>Hook Generator</h2>
+        <div class="guide">
+          <ol>
+            <li>Select <strong>Tone</strong> and enter <strong>Topic</strong>.</li>
+            <li>Click <strong>Generate</strong>; tweak the line.</li>
+            <li>Click <strong>Copy</strong> to paste into a caption.</li>
+          </ol>
+          <p class="tip">Make the first line short so it shows above the “more” fold.</p>
+        </div>
+        <div class="row">
+          <select id="hook-tone"><option>curiosity</option><option>proof</option><option>pain</option><option>story</option><option>disruptive</option></select>
+          <input id="hook-topic" placeholder="Topic (e.g., Wi‑Fi income)">
+        </div>
+        <div class="flex">
+          <button class="btn" id="hook-gen">Generate</button>
+        </div>
+      </div>
+      <div class="card grid2">
+        <textarea id="hook-output" placeholder="Your hook will appear here…"></textarea>
+        <button class="copy" id="hook-copy">Copy</button>
+      </div>
+    </section>
+
+    <!-- Captions -->
+    <section id="captions">
+      <div class="card">
+        <h2>Caption Builder</h2>
+        <div class="guide">
+          <ol>
+            <li>Choose a <strong>Framework</strong> and set your <strong>Offer</strong>.</li>
+            <li>Add <strong>Notes</strong> (proof, bullets, objections).</li>
+            <li>Click <strong>Build</strong> then edit freely.</li>
+            <li><strong>Copy</strong> and paste into your post.</li>
+          </ol>
+        </div>
+        <div class="row">
+          <select id="cap-framework"><option value="sales_psychology">Sales Psychology</option><option value="story_3act">3‑Act Story</option><option value="value_list">Value List</option><option value="objection">Objection Reframe</option></select>
+          <input id="cap-offer" placeholder="Offer/Product">
+        </div>
+        <textarea id="cap-notes" placeholder="Notes/points to include"></textarea>
+        <div class="flex"><button class="btn" id="cap-build">Build</button></div>
+      </div>
+      <div class="card grid2">
+        <textarea id="cap-output" placeholder="Your caption appears here…"></textarea>
+        <button class="copy" id="cap-copy">Copy</button>
+      </div>
+    </section>
+
+    <!-- UTM -->
+    <section id="utm">
+      <div class="card">
+        <h2>UTM Builder</h2>
+        <div class="guide">
+          <ol>
+            <li>Paste your <strong>Base URL</strong>.</li>
+            <li>Fill <strong>Source</strong>, <strong>Medium</strong>, <strong>Campaign</strong>, optional <strong>Content</strong>.</li>
+            <li>Click <strong>Build Link</strong> then <strong>Copy</strong>.</li>
+          </ol>
+        </div>
+        <div class="row">
+          <input id="utm-base" placeholder="Base URL (https://example.com)">
+          <input id="utm-source" placeholder="Source">
+          <input id="utm-medium" placeholder="Medium">
+          <input id="utm-campaign" placeholder="Campaign">
+          <input id="utm-content" placeholder="Content">
+        </div>
+        <button class="btn" id="utm-build">Build Link</button>
+      </div>
+      <div class="card grid2">
+        <textarea id="utm-output" placeholder="https://example.com?utm_source=..."></textarea>
+        <button class="copy" id="utm-copy">Copy</button>
+      </div>
+    </section>
+
+    <!-- Hashtags -->
+    <section id="hashtags">
+      <div class="card">
+        <h2>Hashtag Bank</h2>
+        <div class="guide">
+          <ol>
+            <li>Name your <strong>Bucket</strong> and paste tags separated by spaces.</li>
+            <li>Click <strong>Save Bucket</strong> → shows below.</li>
+            <li>Use <strong>Copy</strong> on a row to paste into posts.</li>
+          </ol>
+        </div>
+        <div class="row">
+          <input id="tag-topic" placeholder="Topic bucket name">
+          <textarea id="tag-list" placeholder="#digitalfreedom #genx #mwalegacybuiltco"></textarea>
+        </div>
+        <div class="flex">
+          <button class="btn" id="tag-save">Save Bucket</button>
+          <button class="btn ghost" id="tag-clear">Clear All</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Your Buckets</h3>
+        <table id="tag-table">
+          <thead><tr><th>Bucket</th><th>Hashtags</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Checklists -->
+    <section id="checklists">
+      <div class="card">
+        <h2>Daily / Weekly Checklists</h2>
+        <div class="guide">
+          <ol>
+            <li>Type a <strong>Title</strong> (e.g., Daily Visibility).</li>
+            <li>Type an item and press <strong>Enter</strong> to add it.</li>
+            <li>Click <strong>New Checklist</strong> to make separate sets.</li>
+            <li>Use <strong>Save</strong> to persist your lists.</li>
+          </ol>
+        </div>
+        <div class="row">
+          <input id="cl-title" placeholder="Checklist Title">
+          <input id="cl-item" placeholder="Add item and press Enter">
+        </div>
+        <div class="flex">
+          <button class="btn" id="cl-new">New Checklist</button>
+          <button class="btn secondary" id="cl-save">Save</button>
+          <button class="btn ghost" id="cl-clear">Clear All</button>
+        </div>
+      </div>
+      <div class="card"><h3>Your Checklists</h3><div id="cl-container"></div></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>Created by <strong>MWA LegacyBuiltCO</strong> | All Rights Reserved • © 2025 • Support: mwalegacybuiltco@gmail.com</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

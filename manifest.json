@@ -1,0 +1,9 @@
+{
+  "name": "Digital Freedom Suite \u2014 Content Studio (Step\u2011by\u2011Step)",
+  "short_name": "DFS Studio SxS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": []
+}
